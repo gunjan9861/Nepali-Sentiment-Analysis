@@ -1,0 +1,181 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepali Sentiment Analyzer (3 classes)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #333; margin-bottom: 10px; }
+        .subtitle { color: #666; margin-bottom: 30px; }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        textarea:focus { outline: none; border-color: #667eea; }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover { transform: translateY(-2px); }
+        .results { margin-top: 30px; }
+        .model-card {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        .svm-card { border-left-color: #4C72B0; }
+        .xlmr-card { border-left-color: #DD8452; }
+        .model-name { font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        .sentiment { font-size: 28px; font-weight: bold; margin: 10px 0; }
+        .negative { color: #dc3545; }
+        .neutral { color: #ff9800; }
+        .positive { color: #28a745; }
+        .confidence { color: #666; }
+        .consensus {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .alert { background: #fff3cd; color: #856404; }
+        .success { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .example-buttons {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .example-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .example-btn:hover { background: #dee2e6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🇳🇵 Nepali Sentiment Analyzer</h1>
+            <div class="subtitle">3-class sentiment: Negative 😞 | Neutral 😐 | Positive 😊</div>
+            
+            <div class="example-buttons">
+                <button class="example-btn" onclick="setText('यो फिल्म एकदम राम्रो छ')">😊 Positive</button>
+                <button class="example-btn" onclick="setText('सामान्य छ, केही खास छैन')">😐 Neutral</button>
+                <button class="example-btn" onclick="setText('धेरै नराम्रो भयो')">😞 Negative</button>
+            </div>
+            
+            <form method="post" action="/predict">
+                <textarea name="text" rows="4" placeholder="Enter Nepali text here..." required>{{ text if text else '' }}</textarea><br>
+                <button type="submit">🔍 Analyze Sentiment</button>
+            </form>
+            
+            {% if svm_sentiment %}
+            <div class="results">
+                <div class="model-card svm-card">
+                    <div class="model-name">📐 SVM + TF-IDF (Traditional ML)</div>
+                    <div class="sentiment {{ svm_sentiment.lower() }}">{{ svm_sentiment | upper }}</div>
+                    <div class="confidence">Confidence: {{ svm_confidence }}</div>
+                </div>
+                
+                <div class="model-card xlmr-card">
+                    <div class="model-name">🤖 XLM-RoBERTa (Multilingual Transformer)</div>
+                    <div class="sentiment {{ xlmr_sentiment.lower() }}">{{ xlmr_sentiment | upper }}</div>
+                    <div class="confidence">Confidence: {{ xlmr_confidence }}</div>
+                </div>
+                
+                <div class="consensus {{ consensus_class }}">
+                    💡 {{ consensus }}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if error %}
+            <div class="consensus alert" style="margin-top: 20px;">⚠️ {{ error }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="card">
+            <h3>📊 Model Comparison (on 3-class dataset)</h3>
+            <p><strong>SVM + TF-IDF:</strong> LinearSVC with word+char n-grams</p>
+            <p><strong>XLM-RoBERTa:</strong> Fine-tuned multilingual transformer</p>
+            <p><em>Actual performance metrics will be displayed after training.</em></p>
+        </div>
+    </div>
+    
+    <script>
+        function setText(text) {
+            document.querySelector('textarea[name="text"]').value = text;
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nepali Sentiment Analyzer</title>
+    <style>
+        body { font-family: Arial; background: #667eea; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 20px; padding: 30px; }
+        textarea { width: 100%; padding: 10px; }
+        button { background: #764ba2; color: white; padding: 10px 20px; border: none; border-radius: 10px; }
+        .positive { color: green; }
+        .neutral { color: orange; }
+        .negative { color: red; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Nepali Sentiment Analysis (3 classes)</h1>
+    <form method="post" action="/predict">
+        <textarea name="text" rows="4" placeholder="Enter Nepali text..."></textarea><br>
+        <button type="submit">Analyze</button>
+    </form>
+    {% if svm_sentiment %}
+    <div>
+        <h3>SVM: <span class="{{ svm_sentiment }}">{{ svm_sentiment | upper }}</span> ({{ svm_confidence }})</h3>
+        <h3>XLM-R: <span class="{{ xlmr_sentiment }}">{{ xlmr_sentiment | upper }}</span> ({{ xlmr_confidence }})</h3>
+        <p>{{ consensus }}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
