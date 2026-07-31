@@ -1,9 +1,15 @@
+# Core (needed for the SVM baseline, the app, and training scripts)
 pandas
 numpy
 scikit-learn
-torch
-transformers
-matplotlib
 joblib
+matplotlib
 fastapi
 uvicorn
+python-multipart
+
+# Optional — only needed once you have an xlmr_checkpoint/ folder from the
+# Colab notebook. app.py lazy-imports these, so the app runs fine without
+# them (XLM-R predictions just show as "unavailable").
+torch
+transformers

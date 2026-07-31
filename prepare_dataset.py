@@ -3,7 +3,7 @@ from sklearn.model_selection import train_test_split
 from data_loader import clean_nepali_text
 
 def main():
-  
+    # Expect CSV inside data/ folder
     df = pd.read_csv('data/sentiment_analysis_nepali_final.csv')
     print(f"Original shape: {df.shape}")
     texts = df['Sentences'].astype(str)

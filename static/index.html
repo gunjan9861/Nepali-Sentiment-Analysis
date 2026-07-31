@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepali Sentiment — Reading the Skyline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow">देवनागरी भावना विश्लेषण</div>
+    <h1>Nepali Sentiment Analysis</h1>
+    <p class="sub">Type Nepali text below. Two models read it independently.</p>
+  </header>
+
+  <main class="console">
+    <form id="predict-form" class="input-panel">
+      <label for="text-input" class="field-label">Text to analyze</label>
+      <textarea id="text-input" name="text" rows="4"
+        placeholder="यहाँ नेपाली पाठ लेख्नुहोस्... (e.g. यो फिल्म साह्रै राम्रो थियो)"
+        autocomplete="off"></textarea>
+      <div class="input-row">
+        <span id="char-count" class="char-count">0 characters</span>
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-label">Read the sentiment</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <div id="status-banner" class="status-banner" hidden></div>
+
+    <section id="results" class="results" hidden>
+
+      <div class="agreement-line" id="agreement-line"></div>
+
+      <div class="model-grid">
+        <article class="model-card" data-model="svm">
+          <div class="model-card-head">
+            <span class="model-mark">SVM</span>
+            <span class="model-name">TF-IDF + Linear SVM</span>
+          </div>
+          <svg class="skyline" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad-svm" x1="0" y1="0" x2="0" y2="1">
+                <stop id="grad-svm-top" offset="0%" stop-color="#1B1F2A" stop-opacity="0.35"/>
+                <stop id="grad-svm-bot" offset="100%" stop-color="#1B1F2A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="skyline-fill" fill="url(#grad-svm)" d=""/>
+            <path class="skyline-line" fill="none" d=""/>
+          </svg>
+          <div class="verdict-row">
+            <span class="verdict-label" id="svm-label">—</span>
+            <span class="verdict-conf" id="svm-conf"></span>
+          </div>
+          <div class="conf-track"><div class="conf-fill" id="svm-fill"></div></div>
+        </article>
+
+        <article class="model-card" data-model="xlmr">
+          <div class="model-card-head">
+            <span class="model-mark">XLM-R</span>
+            <span class="model-name">Fine-tuned XLM-RoBERTa</span>
+          </div>
+          <svg class="skyline" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad-xlmr" x1="0" y1="0" x2="0" y2="1">
+                <stop id="grad-xlmr-top" offset="0%" stop-color="#1B1F2A" stop-opacity="0.35"/>
+                <stop id="grad-xlmr-bot" offset="100%" stop-color="#1B1F2A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="skyline-fill" fill="url(#grad-xlmr)" d=""/>
+            <path class="skyline-line" fill="none" d=""/>
+          </svg>
+          <div class="verdict-row">
+            <span class="verdict-label" id="xlmr-label">—</span>
+            <span class="verdict-conf" id="xlmr-conf"></span>
+          </div>
+          <div class="conf-track"><div class="conf-fill" id="xlmr-fill"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      <svg viewBox="0 0 320 70" class="empty-skyline" aria-hidden="true">
+        <path d="M0,55 L40,55 L60,25 L80,55 L130,55 L150,15 L175,55 L230,55 L250,35 L270,55 L320,55"
+          fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+      </svg>
+      <p>Results appear here once you analyze a sentence.</p>
+    </div>
+  </main>
+
+  <!-- <footer class="foot">
+    <span id="engine-status">checking models…</span>
+  </footer> -->
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

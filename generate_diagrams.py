@@ -1,4 +1,7 @@
-
+"""
+generate_figures.py
+Loads saved models and test data, then creates all evaluation plots.
+"""
 
 import joblib
 import torch
@@ -48,6 +51,11 @@ def main():
     plot_confusion_matrices(y_test, svm_preds, xlmr_preds, label_names)
     plot_model_comparison(svm_metrics, xlmr_metrics)
 
+    # If you saved training history earlier, load it and plot
+    # For now, we skip training history because it wasn't saved.
+    # You can add: plot_training_history(history_dict)
+
+    print("✅ All figures saved to ./results/")
 
 if __name__ == '__main__':
     main()
